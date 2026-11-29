@@ -24,13 +24,16 @@ def write_new(path, value):
         stream.write(canonical(value) + b'\n')
 
 
+_REPO = Path(__file__).resolve().parents[2]   # repository root, whatever the current folder is
+
+
 def environment():
     try:
-        commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], stderr=subprocess.DEVNULL).decode().strip()
+        commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=_REPO, stderr=subprocess.DEVNULL).decode().strip()
     except (subprocess.CalledProcessError, FileNotFoundError):
         commit = 'UNCOMMITTED'
     try:
-        source_dirty = bool(subprocess.check_output(['git','status','--porcelain','--','classifier','classifier-java','app','supabase'],stderr=subprocess.DEVNULL).strip())
+        source_dirty = bool(subprocess.check_output(['git','status','--porcelain','--','classifier','classifier-java','app','supabase'],cwd=_REPO,stderr=subprocess.DEVNULL).strip())
     except (subprocess.CalledProcessError,FileNotFoundError):
         source_dirty = True
     return {'python': sys.version, 'numpy': np.__version__, 'scipy': scipy.__version__,
