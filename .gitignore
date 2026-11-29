@@ -19,3 +19,7 @@ supabase/.temp/
 # Release signing keys (never commit)
 *.jks
 *.keystore
+
+# IDE files
+.idea/
+*.iml
